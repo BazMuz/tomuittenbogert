@@ -1,0 +1,56 @@
+name: Deploy to TransIP Web Hosting production
+on:
+  push:
+    branches:
+      - main
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Deploy to TransIP
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        #   REMOTE_PATH: /data/sites/web/musstudionl/subsites/impactsamen.nl/wp-content/themes/smi
+        run: |
+          lftp -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST <<EOF
+          set sftp:auto-confirm yes
+          # Verwijder de bestaande public directory op de server
+          rm -rf $REMOTE_PATH/public
+          # Upload de nieuwe public directory
+          mirror -R --delete --verbose \
+            --exclude-glob node_modules/* \
+            --exclude-glob vendor/* \
+            --exclude-glob resources/styles/* \
+            --exclude-glob resources/scripts/* \
+            --exclude-glob .git/* \
+            --exclude-glob .github/* \
+            --exclude-glob .gitignore \
+            --exclude-glob .gitattributes \
+            --exclude-glob .env \
+            --exclude-glob .env.* \
+            --exclude-glob .vite/* \
+            --exclude-glob .budfiles/* \
+            --exclude-glob *.log \
+            --exclude-glob .DS_Store \
+            --exclude-glob vite.config.js \
+            --exclude-glob package.json \
+            --exclude-glob package-lock.json \
+            --exclude-glob yarn.lock \
+            --exclude-glob tailwind.config.js \
+            --exclude-glob postcss.config.js \
+            --exclude-glob .editorconfig \
+            --exclude-glob *.md \
+            ./ $REMOTE_PATH
+          bye
+          EOF
+
+      # - name: Purge Varnish cache
+      #   run: curl -X GET "https://financials.nl/purge.php?key=${{ secrets.PURGE_KEY }}"

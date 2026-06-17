@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@scripts/*": ["./resources/scripts/*"],
+      "@styles/*": ["./resources/styles/*"],
+      "@images/*": ["./resources/images/*"],
+      "@fonts/*": ["./resources/fonts/*"]
+    }
+  },
+  "include": ["resources"],
+  "exclude": ["node_modules", "dist"]
+}

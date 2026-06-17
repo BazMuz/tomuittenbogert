@@ -1,0 +1,597 @@
+{
+  "key": "group_page_content",
+  "title": "Grid",
+  "fields": [
+    {
+      "key": "field_page_content",
+      "label": "Blokken",
+      "name": "page_content",
+      "aria-label": "",
+      "type": "flexible_content",
+      "instructions": "",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "layouts": {
+        "layout_grid": {
+          "key": "layout_grid",
+          "name": "grid",
+          "label": "Blok",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_673f5815cee17",
+              "label": "Titel",
+              "name": "title",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "",
+              "required": 1,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "allow_in_bindings": 0,
+              "placeholder": "",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_68da8009245a9",
+              "label": "Subtitel",
+              "name": "subtitle",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "",
+              "maxlength": "",
+              "allow_in_bindings": 0,
+              "placeholder": "",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_67e68aa18df47",
+              "label": "Verberg Titels",
+              "name": "hidden_title",
+              "aria-label": "",
+              "type": "true_false",
+              "instructions": "",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+              },
+              "message": "",
+              "default_value": 0,
+              "allow_in_bindings": 1,
+              "ui": 0,
+              "ui_on_text": "",
+              "ui_off_text": ""
+            },
+            {
+              "key": "field_grid_theme",
+              "label": "Achtergrond kleur",
+              "name": "theme",
+              "aria-label": "",
+              "type": "select",
+              "instructions": "",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+              },
+              "choices": {
+                "bg-c-auto": "automatisch",
+                "bg-c-white": "wit",
+                "bg-c-gray-50": "light grijs"
+              },
+              "default_value": "bg-c-auto",
+              "return_format": "value",
+              "multiple": 0,
+              "allow_null": 0,
+              "allow_in_bindings": 1,
+              "ui": 0,
+              "ajax": 0,
+              "placeholder": "",
+              "create_options": 0,
+              "save_options": 0
+            },
+            {
+              "key": "field_67405390649a5",
+              "label": "Layout",
+              "name": "layout_width",
+              "aria-label": "",
+              "type": "select",
+              "instructions": "",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "33.3",
+                "class": "",
+                "id": ""
+              },
+              "choices": {
+                "layout-full": "volledige breedte",
+                "layout-container": "container breedte",
+                "layout-medium": "medium breedte",
+                "layout-small": "small breedte"
+              },
+              "default_value": "layout-container",
+              "return_format": "value",
+              "multiple": 0,
+              "allow_null": 0,
+              "allow_in_bindings": 0,
+              "ui": 0,
+              "ajax": 0,
+              "placeholder": "",
+              "create_options": 0,
+              "save_options": 0
+            },
+            {
+              "key": "field_67473d4a17ebd",
+              "label": "Aantal rijen",
+              "name": "layout_cols",
+              "aria-label": "",
+              "type": "number",
+              "instructions": "",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "33.3",
+                "class": "",
+                "id": ""
+              },
+              "default_value": 1,
+              "min": 0,
+              "max": 4,
+              "allow_in_bindings": 0,
+              "placeholder": "",
+              "step": "",
+              "prepend": "",
+              "append": ""
+            },
+            {
+              "key": "field_grid_columns",
+              "label": "Columns",
+              "name": "columns",
+              "aria-label": "",
+              "type": "flexible_content",
+              "instructions": "",
+              "required": 0,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+              },
+              "layouts": {
+                "layout_card": {
+                  "key": "layout_card",
+                  "name": "card",
+                  "label": "Card",
+                  "display": "block",
+                  "sub_fields": [
+                    {
+                      "key": "field_card_titlex",
+                      "label": "Title",
+                      "name": "c_title",
+                      "aria-label": "",
+                      "type": "text",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                      },
+                      "default_value": "",
+                      "maxlength": "",
+                      "allow_in_bindings": 1,
+                      "placeholder": "",
+                      "prepend": "",
+                      "append": ""
+                    },
+                    {
+                      "key": "field_67c7232be4f29",
+                      "label": "link",
+                      "name": "c_link",
+                      "aria-label": "",
+                      "type": "page_link",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                      },
+                      "post_type": "",
+                      "post_status": "",
+                      "taxonomy": "",
+                      "allow_archives": 1,
+                      "multiple": 0,
+                      "allow_null": 0,
+                      "allow_in_bindings": 0
+                    },
+
+                    {
+                      "key": "field_card_contentx",
+                      "label": "Content",
+                      "name": "c_content",
+                      "aria-label": "",
+                      "type": "wysiwyg",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "75",
+                        "class": "",
+                        "id": ""
+                      },
+                      "default_value": "",
+                      "allow_in_bindings": 1,
+                      "tabs": "all",
+                      "toolbar": "full",
+                      "media_upload": 0,
+                      "delay": 0
+                    },
+                    {
+                      "key": "field_67c722cce4f28",
+                      "label": "Afbeelding",
+                      "name": "c_image",
+                      "aria-label": "",
+                      "type": "image",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                      },
+                      "return_format": "array",
+                      "library": "all",
+                      "min_width": "",
+                      "min_height": "",
+                      "min_size": "",
+                      "max_width": "",
+                      "max_height": "",
+                      "max_size": "",
+                      "mime_types": "",
+                      "allow_in_bindings": 0,
+                      "preview_size": "large"
+                    }
+                  ],
+                  "min": "",
+                  "max": ""
+                },
+                "layout_67c71d9b71d86": {
+                  "key": "layout_67c71d9b71d86",
+                  "name": "content",
+                  "label": "Content",
+                  "display": "block",
+                  "sub_fields": [
+                    {
+                      "key": "field_67c71da671d89",
+                      "label": "content",
+                      "name": "content",
+                      "aria-label": "",
+                      "type": "wysiwyg",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                      },
+                      "default_value": "",
+                      "allow_in_bindings": 0,
+                      "tabs": "all",
+                      "toolbar": "full",
+                      "media_upload": 1,
+                      "delay": 0
+                    },
+                    {
+                      "key": "field_67c71ddb71d8a",
+                      "label": "Afbeelding",
+                      "name": "image",
+                      "aria-label": "",
+                      "type": "image",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "75",
+                        "class": "",
+                        "id": ""
+                      },
+                      "return_format": "array",
+                      "library": "all",
+                      "min_width": "",
+                      "min_height": "",
+                      "min_size": "",
+                      "max_width": "",
+                      "max_height": "",
+                      "max_size": "",
+                      "mime_types": "",
+                      "allow_in_bindings": 0,
+                      "preview_size": "large"
+                    },
+                    {
+                      "key": "field_67c71de971d8b",
+                      "label": "Afbeelding rechts?",
+                      "name": "img_right",
+                      "aria-label": "",
+                      "type": "true_false",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                      },
+                      "message": "",
+                      "default_value": 1,
+                      "allow_in_bindings": 0,
+                      "ui": 0,
+                      "ui_on_text": "",
+                      "ui_off_text": ""
+                    },
+                    {
+                      "key": "field_6786592f8cdba",
+                      "label": "Button",
+                      "name": "button",
+                      "aria-label": "",
+                      "type": "clone",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                      },
+                      "clone": ["field_673f21c6e6cc5"],
+                      "display": "seamless",
+                      "layout": "block",
+                      "prefix_label": 0,
+                      "prefix_name": 0
+                    }
+                  ],
+                  "min": "",
+                  "max": ""
+                },
+                "layout_67e68379f6bc1": {
+                  "key": "layout_67e68379f6bc1",
+                  "name": "clients",
+                  "label": "Clients",
+                  "display": "block",
+                  "sub_fields": [
+                    {
+                      "key": "field_67ed048e10d37",
+                      "label": "Aantal logo's per rij",
+                      "name": "c_cols",
+                      "aria-label": "",
+                      "type": "number",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                      },
+                      "default_value": "",
+                      "min": 0,
+                      "max": 6,
+                      "allow_in_bindings": 0,
+                      "placeholder": "",
+                      "step": "",
+                      "prepend": "",
+                      "append": ""
+                    },
+                    {
+                      "key": "field_67e68379f6bc4",
+                      "label": "Bedrijfslogo's",
+                      "name": "logos",
+                      "aria-label": "",
+                      "type": "gallery",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "75",
+                        "class": "",
+                        "id": ""
+                      },
+                      "return_format": "array",
+                      "library": "all",
+                      "min": "",
+                      "max": "",
+                      "min_width": "",
+                      "min_height": "",
+                      "min_size": "",
+                      "max_width": "",
+                      "max_height": "",
+                      "max_size": "",
+                      "mime_types": "",
+                      "insert": "append",
+                      "preview_size": "medium"
+                    }
+                  ],
+                  "min": "",
+                  "max": ""
+                },
+                "layout_68ecc8748d5f2": {
+                  "key": "layout_68ecc8748d5f2",
+                  "name": "faq",
+                  "label": "FAQ",
+                  "display": "block",
+                  "sub_fields": [
+                    {
+                      "key": "field_68ecca603441c",
+                      "label": "FAQ",
+                      "name": "faq",
+                      "aria-label": "",
+                      "type": "clone",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                      },
+                      "clone": ["field_68ecc97eb6b32"],
+                      "display": "seamless",
+                      "layout": "block",
+                      "prefix_label": 0,
+                      "prefix_name": 0
+                    },
+                    {
+                      "key": "field_68f798935d312",
+                      "label": "Button",
+                      "name": "button",
+                      "aria-label": "",
+                      "type": "clone",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                      },
+                      "clone": ["field_673f21c6e6cc5"],
+                      "display": "seamless",
+                      "layout": "block",
+                      "prefix_label": 0,
+                      "prefix_name": 0
+                    }
+                  ],
+                  "min": "",
+                  "max": ""
+                },
+                "layout_68da77b2bcd98": {
+                  "key": "layout_68da77b2bcd98",
+                  "name": "jobs",
+                  "label": "Jobs",
+                  "display": "block",
+                  "sub_fields": [
+                    {
+                      "key": "field_68db992b2287c",
+                      "label": "Button",
+                      "name": "button",
+                      "aria-label": "",
+                      "type": "clone",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                      },
+                      "clone": ["field_673f21c6e6cc5"],
+                      "display": "seamless",
+                      "layout": "block",
+                      "prefix_label": 0,
+                      "prefix_name": 0
+                    }
+                  ],
+                  "min": "",
+                  "max": ""
+                },
+                "layout_6901c7acc8de2": {
+                  "key": "layout_6901c7acc8de2",
+                  "name": "team",
+                  "label": "Team",
+                  "display": "block",
+                  "sub_fields": [
+                    {
+                      "key": "field_6901c7bac8de5",
+                      "label": "Contactpersoon",
+                      "name": "teamlid",
+                      "aria-label": "",
+                      "type": "post_object",
+                      "instructions": "",
+                      "required": 0,
+                      "conditional_logic": 0,
+                      "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                      },
+                      "post_type": ["team"],
+                      "post_status": "",
+                      "taxonomy": "",
+                      "return_format": "object",
+                      "multiple": 0,
+                      "allow_null": 0,
+                      "allow_in_bindings": 0,
+                      "bidirectional": 0,
+                      "ui": 1,
+                      "bidirectional_target": []
+                    }
+                  ],
+                  "min": "",
+                  "max": ""
+                }
+              },
+              "min": "",
+              "max": "",
+              "button_label": "Voeg blokken toe"
+            }
+          ],
+          "min": "",
+          "max": ""
+        }
+      },
+      "min": "",
+      "max": "",
+      "button_label": "Voeg grid toe"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0,
+  "display_title": ""
+}
