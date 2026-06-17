@@ -66,6 +66,7 @@ collect([
     'app/Blocks/toolbar',
     //'app/Blocks/highlight-metabox',
     'app/Blocks/block-frontpage',
+    'app/Blocks/agenda',
 
     // Admin
     'app/Admin/contact-settings',
@@ -76,6 +77,7 @@ collect([
     // Post Types
     'app/PostTypes/nieuws',
     'app/PostTypes/team',
+    'app/PostTypes/agenda',
 
     // Schema
     'app/Schema/breadcrumb',

@@ -36,56 +36,11 @@ $default-transition-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 // fonts
-/* secondary */
-@font-face {
-  font-family: 'Athletics-Light';
-  src: url('@fonts/Athletics-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* primary */
-@font-face {
-  font-family: 'Poppins';
-  src: url('@fonts/Poppins-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Poppins';
-  src: url('@fonts/Poppins-Black.woff2') format('woff2');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
 
 .primary-font {
   font-family:
-    'Poppins',
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  font-optical-sizing: auto;
-  font-variation-settings: 'wdth' 100;
-  font-style: normal;
-  font-display: swap;
-}
-
-.secondary-font {
-  font-family:
-    'Athletics-Light',
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
   font-optical-sizing: auto;
   font-variation-settings: 'wdth' 100;
   font-style: normal;
@@ -103,8 +58,8 @@ html {
 }
 
 body {
-  @extend .secondary-font;
-  @apply bg-brand-primary text-black text-xl sm:text-2xl font-normal;
+  @extend .primary-font;
+  @apply bg-brand-primary text-black text-xl  font-normal;
   transition:
     background-color $default-transition-time $default-transition-function,
     color $default-transition-time $default-transition-function;
@@ -157,12 +112,10 @@ h6 {
   hyphens: auto;
 }
 h1 {
-  @extend .primary-font;
-  @apply text-2xl md:text-4xl lg:text-[46px] lg:leading-none font-black mb-6;
+  @apply text-2xl md:text-4xl lg:text-[46px] lg:leading-none mb-6;
 }
 h2 {
-  @extend .primary-font;
-  @apply text-2xl md:text-3xl font-medium mb-6;
+  @apply text-2xl md:text-3xl font-thin mb-6;
 }
 h3 {
   @apply text-2xl font-light mb-4;
@@ -261,17 +214,14 @@ h3 {
 }
 
 .c-button {
-  @apply rounded-full justify-center relative font-bold text-[18px] uppercase inline-flex px-8 py-3 no-underline;
+  @apply rounded-lg justify-center relative font-medium text-lg inline-flex px-8 py-4 no-underline;
   transition: all $default-transition-function $default-transition-time;
   z-index: 1;
   &.primary {
-    @apply bg-black text-white hover:bg-black;
+    @apply bg-brand-primary text-white hover:bg-black;
   }
   &.secondary {
-    @apply bg-brand-secondary text-white hover:bg-brand-secondary;
-  }
-  &.trans-border {
-    @apply border border-white hover:text-yellow-400 hover:border-yellow-400;
+    @apply bg-white text-brand-secondary hover:bg-brand-secondary;
   }
 }
 
@@ -367,13 +317,7 @@ $h-size-header: 146px;
 
 .c-main {
   .c-grid {
-    @apply relative bg-brand-primary;
-    // &:nth-of-type(odd) {
-    //   @apply bg-brand-primary;
-    // }
-    // &:nth-of-type(even) {
-    //   @apply bg-brand-primary;
-    // }
+    @apply relative;
     h2 {
       @apply relative;
     }
@@ -488,51 +432,26 @@ $h-size-header: 146px;
 
 // card
 .c-card {
-  @apply md:min-h-[300px] relative flex flex-col text-black mb-6 md:mb-0;
+  @apply relative flex flex-col text-black mb-6 md:mb-0;
   transition: all $default-transition-function $default-transition-time;
   z-index: 2;
-  a,
-  span {
-    @apply flex flex-col;
-  }
-  ul {
-    @apply ml-0;
-  }
-  h2 {
-    @extend .secondary-font;
-    @apply opacity-100 text-center text-2xl sm:text-4xl font-normal mb-7;
-    transition: all $default-transition-function $default-transition-time;
-  }
-  h3 {
-    @apply text-center text-xl sm:text-2xl mb-8;
-    transition: all $default-transition-function $default-transition-time;
-  }
   p {
     transition: all $default-transition-function $default-transition-time;
   }
-  &_img {
-    @apply absolute h-full w-full left-0 right-0 top-0 bottom-0 opacity-20;
-    object-fit: cover;
-    object-position: top;
-    z-index: -1;
-  }
-  &_cta {
-    @apply bg-transparent bg-opacity-100 text-black mt-auto self-end py-3 px-5 rounded-xl;
-    transition: background $default-transition-function $default-transition-time;
-  }
-  &:hover {
-    @apply bg-transparent;
-    a {
-      @apply bg-black bg-opacity-50 text-white;
-    }
-    .c-card_img {
-      @apply opacity-100;
-    }
+  // &_cta {
+  //   @apply pl-0 text-black mt-auto rounded-full;
+  //   transition: padding $default-transition-function $default-transition-time;
+  //   svg {
+  //     @apply inline-flex;
+  //   }
+  // }
+  // &:hover {
+  //   @apply bg-transparent;
 
-    .c-card_cta {
-      @apply bg-brand-secondary bg-opacity-100 border-transparent text-white;
-    }
-  }
+  //   .c-card_cta {
+  //     @apply pl-6;
+  //   }
+  // }
 }
 
 /* hamburger menu */

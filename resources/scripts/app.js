@@ -35,38 +35,6 @@ import cookieConsent from './functions/cookieConsent';
 document.addEventListener('DOMContentLoaded', () => {
   console.log(__BUILD_TIMESTAMP__);
 
-  // marker animatie
-  document.querySelectorAll('[data-animate="marks"]').forEach((container) => {
-    const marks = [...container.querySelectorAll('mark')];
-    if (!marks.length) return;
-
-    const run = () => {
-      marks
-        .sort((a, b) => a.dataset.order - b.dataset.order)
-        .forEach((el, i) => {
-          setTimeout(() => {
-            el.classList.add('active');
-          }, i * 700);
-        });
-    };
-
-    if (container.tagName === 'H1') {
-      run();
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        run();
-        observer.unobserve(container);
-      },
-      { threshold: 0, rootMargin: '0px 0px -30% 0px' },
-    );
-
-    observer.observe(container);
-  });
-
   hamburgerMenu();
   headerScrollEffect();
   lazyLoadImages();

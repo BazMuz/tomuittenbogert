@@ -28,11 +28,18 @@
             foreach ($contentBlocks as $block) {
                 $content .= render_block($block);
             }
+            $title = get_the_title();
         @endphp
 
-        <section class="c-masthead relative bg-blue-800 pt-6 md:pt-0 w-full">
+        <section class="c-masthead relative bg-brand-primary pt-6 md:pt-0 w-full">
             <div class="container mx-auto max-w-7xl px-6 relative z-10 h-full">
-                <div class="w-full md:w-1/2 flex flex-col justify-center h-full text-white pr-6">
+                <div class="w-full md:w-2/3 flex flex-col justify-center h-full text-white pr-6">
+
+                    @if ($title)
+                        <h1 class="text-6xl tracking-tighter uppercase mb-6 font-extralight">
+                            {{ $title }}
+                        </h1>
+                    @endif
                     @if ($heroBlock)
                         {!! render_block($heroBlock) !!}
                     @else
@@ -53,14 +60,14 @@
                 'size' => 'full',
                 'sizes' => '(max-width: 600px) 60vw, (max-width: 1024px) 50vw, 100vw',
                 'figure_class' =>
-                    'bg-blue-800 aspect-square h-full relative left-0 w-full md:absolute top-0 md:left-1/2 md:w-1/2',
+                    'bg-brand-primary aspect-square h-full relative left-0 w-full md:absolute top-0 md:left-1/2 md:w-1/2',
                 'img_class' => 'w-full h-full object-cover -z-1',
             ])
         </section>
 
         @if ($content)
-            <section class="bg-white py-16 md:py-24">
-                <div class="container mx-auto max-w-7xl px-6">
+            <section class="c-quote bg-white py-16 md:py-24">
+                <div class="container mx-auto max-w-5xl  px-6">
                     {!! $content !!}
                 </div>
             </section>

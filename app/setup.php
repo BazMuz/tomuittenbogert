@@ -13,6 +13,8 @@ use function Roots\bundle;
  */
 add_action('wp_enqueue_scripts', function () {
     // bundle('app')->enqueue();
+        wp_enqueue_style('wp-block-library');
+    wp_enqueue_style('wp-block-library-theme');
 }, 100);
 
 /**
@@ -49,7 +51,7 @@ add_action('enqueue_block_editor_assets', function () {
 add_action('after_setup_theme', function () {
     remove_theme_support('block-templates');
         add_theme_support('appearance-tools');
-    add_theme_support('editor-styles');
+    // add_theme_support('editor-styles');
     add_theme_support('wp-block-styles');
     register_nav_menus([
         'primary_navigation' => __('Primary Navigation', 'sage'),
@@ -98,8 +100,8 @@ add_action('widgets_init', function () {
 add_action('wp_enqueue_scripts', function () {
     if (!is_admin()) {
         // Gutenberg CSS alleen op frontend uitschakelen
-        wp_dequeue_style('wp-block-library');
-        wp_dequeue_style('wp-block-library-theme');
+        // wp_dequeue_style('wp-block-library');
+        // wp_dequeue_style('wp-block-library-theme');
         wp_dequeue_style('wc-blocks-style');
     }
 

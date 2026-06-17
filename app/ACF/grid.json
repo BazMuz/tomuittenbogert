@@ -201,7 +201,7 @@
                       "required": 0,
                       "conditional_logic": 0,
                       "wrapper": {
-                        "width": "50",
+                        "width": "100",
                         "class": "",
                         "id": ""
                       },
@@ -211,28 +211,6 @@
                       "placeholder": "",
                       "prepend": "",
                       "append": ""
-                    },
-                    {
-                      "key": "field_67c7232be4f29",
-                      "label": "link",
-                      "name": "c_link",
-                      "aria-label": "",
-                      "type": "page_link",
-                      "instructions": "",
-                      "required": 0,
-                      "conditional_logic": 0,
-                      "wrapper": {
-                        "width": "50",
-                        "class": "",
-                        "id": ""
-                      },
-                      "post_type": "",
-                      "post_status": "",
-                      "taxonomy": "",
-                      "allow_archives": 1,
-                      "multiple": 0,
-                      "allow_null": 0,
-                      "allow_in_bindings": 0
                     },
 
                     {

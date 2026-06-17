@@ -20,10 +20,15 @@
                 // Layout-logica
                 $hasContentLayout = $content_count > 0;
                 $show_title_above = $content_count > 1;
+
+                $is_cards_only =
+                    count($columns) > 0 && collect($columns)->every(fn($column) => $column['acf_fc_layout'] === 'card');
+
             @endphp
 
             {{-- Start de grid-sectie --}}
-            <section class="c-grid {{ $layout === 'layout-full' ? 'py-4' : 'py-12 md:py-32' }} {{ $theme }}">
+            <section
+                class="c-grid {{ $is_cards_only ? 'pt-0 pb-12 md:pb-32' : ($layout === 'layout-full' ? 'py-4' : 'py-12 md:py-32') }} {{ $theme }}">
                 <div class="c-grid_container {{ $layout }} grid px-6">
                     @if ($show_title_above === $hasContentLayout)
                         @include('partials.grid-titles', [

@@ -57,9 +57,8 @@
             "id": ""
           },
           "choices": {
-            "secondary": "Roze",
-            "primary": "Zwart",
-            "trans-border": "Transparent met witte lijnen"
+            "secondary": "Groen",
+            "primary": "Wit"
           },
           "default_value": "secondary",
           "return_format": "value",

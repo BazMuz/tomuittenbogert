@@ -1,15 +1,14 @@
 @php
     $isBlock = $is_block ?? false;
-
-    $title = $isBlock ? $fields['subtitle'] ?? '' : $fields['subtitle'] ?? get_the_title();
-
+    $subtitle = $fields['subtitle'] ?? '';
     $description = $fields['description'] ?? '';
 @endphp
 
-@if ($title)
-    <h1 class="text-6xl leading-[50px] md:text-[90px] md:leading-[70px] tracking-tighter uppercase mb-6 font-black">
-        {{ $title }}
-    </h1>
+
+@if ($subtitle)
+    <h2 class="text-7xl tracking-tighter uppercase mb-6 font-extralight">
+        {{ $subtitle }}
+    </h2>
 @endif
 
 @if ($description)

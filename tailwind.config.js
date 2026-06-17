@@ -44,8 +44,8 @@ export default {
           900: '#0d0d0d',
         },
         brand: {
-          primary: '#f4eedb',
-          secondary: '#FF00AE',
+          primary: '#708530',
+          secondary: '#5a5d3d',
         },
       },
       listStyleType: {

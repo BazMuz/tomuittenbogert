@@ -2,7 +2,7 @@
     $title = $title ?? get_sub_field('title');
     $subtitle = $subtitle ?? get_sub_field('subtitle');
     $hidden = $hidden ?? get_sub_field('hidden_title');
-    $sr_only = $hidden ? 'sr-only' : '';
+    $sr_only = $hidden ? 'hidden' : '';
 @endphp
 
 @if ($title || $subtitle)
