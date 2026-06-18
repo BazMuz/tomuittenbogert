@@ -29,6 +29,28 @@
                 $content .= render_block($block);
             }
             $title = get_the_title();
+
+            $agendaItems = get_posts([
+                'post_type' => 'agenda',
+                'posts_per_page' => 2,
+                'post_status' => 'publish',
+            ]);
+
+            $teamMembers = get_posts([
+                'post_type' => 'team',
+                'posts_per_page' => 3,
+                'post_status' => 'publish',
+                'orderby' => 'menu_order',
+                'order' => 'ASC',
+            ]);
+
+            $references = get_posts([
+                'post_type' => 'reference',
+                'posts_per_page' => -1,
+                'post_status' => 'publish',
+                'orderby' => 'menu_order',
+                'order' => 'ASC',
+            ]);
         @endphp
 
         <section class="c-masthead relative bg-brand-primary pt-6 md:pt-0 w-full">
@@ -75,4 +97,95 @@
     @endwhile
 
     @include('components.grid')
+
+
+
+    @if ($agendaItems)
+        <section class="c-agenda bg-white py-16 md:py-24">
+            <div class="container mx-auto max-w-5xl px-6">
+                <h2 class="">Agenda</h2>
+                <div class="grid gap-6 md:grid-cols-3">
+                    @foreach ($agendaItems as $post)
+                        <article class="c-agenda-card">
+                            <a href="{{ get_permalink($post->ID) }}">
+                                @if (has_post_thumbnail($post->ID))
+                                    {!! get_the_post_thumbnail($post->ID, 'medium') !!}
+                                @endif
+
+                                <h3>{{ get_the_title($post->ID) }}</h3>
+                            </a>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if ($teamMembers)
+        <section class="c-team bg-gray-50 py-16 md:py-24">
+            <div class="container mx-auto max-w-5xl px-6 ">
+                <h2 class="">Onze instructeurs</h2>
+                <div class="grid gap-6 md:grid-cols-3">
+                    @foreach ($teamMembers as $member)
+                        @php
+                            $teamLink = get_field('team_link', $member->ID);
+                        @endphp
+                        <article class="c-team-card">
+                            @if ($teamLink && !empty($teamLink['url']))
+                                <a href="{{ esc_url($teamLink['url']) }}"
+                                    target="{{ esc_attr($teamLink['target'] ?: '_self') }}">
+                            @endif
+
+                            @if (has_post_thumbnail($member->ID))
+                                {!! get_the_post_thumbnail($member->ID, 'medium') !!}
+                            @endif
+
+                            <h3>{{ get_the_title($member->ID) }}</h3>
+
+                            @if ($function = get_field('function', $member->ID))
+                                <p>{{ $function }}</p>
+                            @endif
+
+                            @if ($teamLink && !empty($teamLink['url']))
+                                </a>
+                            @endif
+                        </article>
+                    @endforeach
+                </div>
+        </section>
+    @endif
+
+    @if ($references)
+        <section class="c-feedback bg-white py-16 md:py-24">
+            <div class="container mx-auto max-w-5xl px-6">
+
+                <div class="c-feedback-slider">
+                    @foreach ($references as $reference)
+                        <article class="c-feedback-slide">
+                            <blockquote>
+                                <div class="c-content">
+                                    {!! apply_filters('the_content', $reference->post_content) !!}
+                                </div>
+
+                                <footer>
+                                    @if (has_post_thumbnail($reference->ID))
+                                        {!! get_the_post_thumbnail($reference->ID, 'thumbnail') !!}
+                                    @endif
+
+                                    <cite>
+                                        {!! get_the_title($reference->ID) !!}
+
+                                        @if ($function = get_field('function', $reference->ID))
+                                            <span>{!! $function !!}</span>
+                                        @endif
+                                    </cite>
+                                </footer>
+                            </blockquote>
+                        </article>
+                    @endforeach
+                </div>
+
+            </div>
+        </section>
+    @endif
 @endsection

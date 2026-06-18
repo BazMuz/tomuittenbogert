@@ -30,6 +30,7 @@ import phone from './functions/phone.js';
 import pageUrl from './functions/pageUrl.js';
 import faq from './functions/faq.js';
 import smoothScroll from './functions/smoothScroll';
+import slider from './functions/slider.js';
 import cookieConsent from './functions/cookieConsent';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -43,5 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
   pageUrl();
   faq();
   smoothScroll();
+  slider();
   cookieConsent();
 });

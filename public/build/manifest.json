@@ -3,39 +3,24 @@
     "file": "assets/editor.deps-DxpY22xl.json",
     "src": "editor.deps.json"
   },
-  "resources/fonts/Athletics-Light.woff2": {
-    "file": "assets/Athletics-Light-eiQtlGA_.woff2",
-    "src": "resources/fonts/Athletics-Light.woff2"
-  },
-  "resources/fonts/Poppins-Black.woff2": {
-    "file": "assets/Poppins-Black-D1Asxdgu.woff2",
-    "src": "resources/fonts/Poppins-Black.woff2"
-  },
-  "resources/fonts/Poppins-Medium.woff2": {
-    "file": "assets/Poppins-Medium-Dlu-fm4Y.woff2",
-    "src": "resources/fonts/Poppins-Medium.woff2"
-  },
   "resources/images/marker.svg": {
     "file": "assets/marker-BfXl5dRh.svg",
     "src": "resources/images/marker.svg"
   },
   "resources/scripts/app.js": {
-    "file": "assets/app-BLwFbk3c.js",
+    "file": "assets/app-D9_dmoR3.js",
     "name": "app",
     "src": "resources/scripts/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-ow5s1YZt.css"
+      "assets/app-BVS8AG3n.css"
     ],
     "assets": [
-      "assets/marker-BfXl5dRh.svg",
-      "assets/Athletics-Light-eiQtlGA_.woff2",
-      "assets/Poppins-Medium-Dlu-fm4Y.woff2",
-      "assets/Poppins-Black-D1Asxdgu.woff2"
+      "assets/marker-BfXl5dRh.svg"
     ]
   },
   "resources/scripts/editor.js": {
-    "file": "assets/editor-ByrteXT2.js",
+    "file": "assets/editor-DSOKQwRj.js",
     "name": "editor",
     "src": "resources/scripts/editor.js",
     "isEntry": true,
@@ -44,7 +29,7 @@
     ]
   },
   "resources/styles/app.scss": {
-    "file": "assets/app-ow5s1YZt.css",
+    "file": "assets/app-BVS8AG3n.css",
     "src": "resources/styles/app.scss",
     "isEntry": true
   },

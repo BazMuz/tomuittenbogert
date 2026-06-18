@@ -14,17 +14,11 @@ function custom_contact_settings_init() {
     );
 
     $fields = [
-        'custom_titlefooter' => 'Titel footer',
-        'custom_subtitlefooter' => 'Subtitel footer',
-        'custom_titlefooterjob' => 'Titel footer vacature',
-        'custom_subtitlefooterjob' => 'Subtitel footer vacature',
-        'custom_titlefootercandidate' => 'Titel footer kandidaten',
-        'custom_subtitlefootercandidate' => 'Subtitel footer kandidaten',
         'custom_phone'       => 'Telefoonnummer',
         'custom_whatsapp'    => 'WhatsApp-nummer',
         'custom_email'       => 'E-mailadres',
-        'custom_linkedin'    => 'LinkedIn',
-        'custom_instagram'   => 'Instagram',
+        'custom_youtube'    => 'YouTube',
+        'custom_instagram'   => 'Facebook',
         'custom_kvk'         => 'KVK-nummer',
         'custom_address'     => 'Adres & huisnummer',
         'custom_post'        => 'Postcode',
@@ -89,16 +83,9 @@ function custom_contact_save() {
     check_admin_referer('custom_contact_save');
 
     $fields = [
-        'custom_titlefooter',
-        'custom_subtitlefooter',
-        'custom_titlefooterjob',
-        'custom_subtitlefooterjob',
-        'custom_titlefootercandidate',
-        'custom_subtitlefootercandidate',
-        'custom_phone',
         'custom_whatsapp',
         'custom_email',
-        'custom_linkedin',
+        'custom_youtube',
         'custom_instagram',
         'custom_kvk',
         'custom_address',

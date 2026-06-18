@@ -86,12 +86,7 @@
       {
         "param": "post_type",
         "operator": "!=",
-        "value": "vacature"
-      },
-      {
-        "param": "post_type",
-        "operator": "!=",
-        "value": "team"
+        "value": "reference"
       }
     ]
   ],
