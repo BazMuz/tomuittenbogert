@@ -13,7 +13,7 @@
         'is_hero' => true,
         'sizes' => '(max-width: 600px) 60vw, (max-width: 1024px) 50vw, 100vw',
         'figure_class' => 'h-full relative w-full',
-        'img_class' => 'w-full h-[200px] md:h-[350px] rounded-lg object-cover mt-6',
+        'img_class' => 'w-full h-[200px] md:h-[450px] object-cover mt-6',
     ])
     <div class="mt-6">
         <div class="c-content">

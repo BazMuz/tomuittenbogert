@@ -8,6 +8,6 @@
 
         @include('partials.content-section')
 
-        @include('components.grid')
+        @include('components.page-faq')
     @endwhile
 @endsection

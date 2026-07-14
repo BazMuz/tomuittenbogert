@@ -12,10 +12,10 @@
 
 
     <div class="bg-brand-secondary">
-        <div class="container max-w-7xl py-6 px-6 mx-auto">
-            <div class="mb-2 lg:flex justify-between w-full text-sm">
+        <div class="container max-w-7xl py-12 px-6 mx-auto">
+            <div class="mb-2 md:flex justify-between w-full text-sm">
                 <div class="text-center md:text-left md:flex">
-                    <p>&copy; {{ date('Y') }} {{ get_bloginfo('name') }}</p>
+                    <p>&copy; {{ date('Y') }} {{ get_bloginfo('name') }} </p>
                     <nav class="c-footer_bottom flex justify-center">
                         {!! wp_nav_menu([
                             'theme_location' => 'footer-menu',
@@ -24,13 +24,13 @@
                         ]) !!}
                     </nav>
                 </div>
-                <div class="pt-2 md:pt-0 text-center md:text-right">
+                <div class="mt-4 md:mt-0">
                     @include('components.socials')
                 </div>
 
             </div>
-            <div class="flex justify-end">
-                <p>
+            <div class="flex justify-end mt-6">
+                <p class="text-sm">
                     Ontwerp & realisatie:
                     <a href="https://musstudio.nl" title="MUS studio" target="_blank" rel="noreferrer">MUS</a>
                 </p>

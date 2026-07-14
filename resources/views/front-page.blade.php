@@ -55,10 +55,10 @@
 
         <section class="c-masthead relative bg-brand-primary pt-6 md:pt-0 w-full">
             <div class="container mx-auto max-w-7xl px-6 relative z-10 h-full">
-                <div class="w-full md:w-2/3 flex flex-col justify-center h-full text-white pr-6">
-
+                <div class="w-full md:w-2/3 flex flex-col justify-center h-full text-white pr-6 relative">
+                    @include('components.logo')
                     @if ($title)
-                        <h1 class="text-6xl tracking-tighter uppercase mb-6 font-extralight">
+                        <h1 class="text-5xl md:text-6xl tracking-tighter uppercase mb-6 font-extralight">
                             {{ $title }}
                         </h1>
                     @endif
@@ -82,7 +82,7 @@
                 'size' => 'full',
                 'sizes' => '(max-width: 600px) 60vw, (max-width: 1024px) 50vw, 100vw',
                 'figure_class' =>
-                    'bg-brand-primary aspect-square h-full relative left-0 w-full md:absolute top-0 md:left-1/2 md:w-1/2',
+                    'bg-brand-primary aspect-square h-full relative left-0 w-full md:absolute top-0 md:left-[40%] md:w-2/3',
                 'img_class' => 'w-full h-full object-cover -z-1',
             ])
         </section>
@@ -98,23 +98,16 @@
 
     @include('components.grid')
 
-
-
     @if ($agendaItems)
         <section class="c-agenda bg-white py-16 md:py-24">
-            <div class="container mx-auto max-w-5xl px-6">
-                <h2 class="">Agenda</h2>
+            <div class="container mx-auto max-w-7xl px-6">
+                <h2 class="font-thin">Agenda</h2>
+
                 <div class="grid gap-6 md:grid-cols-3">
                     @foreach ($agendaItems as $post)
-                        <article class="c-agenda-card">
-                            <a href="{{ get_permalink($post->ID) }}">
-                                @if (has_post_thumbnail($post->ID))
-                                    {!! get_the_post_thumbnail($post->ID, 'medium') !!}
-                                @endif
-
-                                <h3>{{ get_the_title($post->ID) }}</h3>
-                            </a>
-                        </article>
+                        @include('partials.card', [
+                            'postId' => $post->ID,
+                        ])
                     @endforeach
                 </div>
             </div>
@@ -124,15 +117,15 @@
     @if ($teamMembers)
         <section class="c-team bg-gray-50 py-16 md:py-24">
             <div class="container mx-auto max-w-5xl px-6 ">
-                <h2 class="">Onze instructeurs</h2>
+                <h2 class="font-thin">Onze instructeurs</h2>
                 <div class="grid gap-6 md:grid-cols-3">
                     @foreach ($teamMembers as $member)
                         @php
                             $teamLink = get_field('team_link', $member->ID);
                         @endphp
-                        <article class="c-team-card">
+                        <article class="c-team-card flex flex-col items-center text-center">
                             @if ($teamLink && !empty($teamLink['url']))
-                                <a href="{{ esc_url($teamLink['url']) }}"
+                                <a class="justify-items-center" href="{{ esc_url($teamLink['url']) }}"
                                     target="{{ esc_attr($teamLink['target'] ?: '_self') }}">
                             @endif
 
@@ -140,7 +133,7 @@
                                 {!! get_the_post_thumbnail($member->ID, 'medium') !!}
                             @endif
 
-                            <h3>{{ get_the_title($member->ID) }}</h3>
+                            <h3 class="text-xl font-bold text-brand-primary mb-1 mt-2">{{ get_the_title($member->ID) }}</h3>
 
                             @if ($function = get_field('function', $member->ID))
                                 <p>{{ $function }}</p>
@@ -158,7 +151,7 @@
     @if ($references)
         <section class="c-feedback bg-white py-16 md:py-24">
             <div class="container mx-auto max-w-5xl px-6">
-
+                <h2 class="font-thin">Reviews</h2>
                 <div class="c-feedback-slider">
                     @foreach ($references as $reference)
                         <article class="c-feedback-slide">

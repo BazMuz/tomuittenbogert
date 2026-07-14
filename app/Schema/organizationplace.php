@@ -22,7 +22,7 @@ add_action('wp_head', function () {
   $kvk     = get_option('custom_kvk') ?: '';
   $region  = get_option('custom_regio') ?: '';
   $country = 'NL';
-  $linkedin  = get_option('custom_linkedin') ?: '';
+  $youtube  = get_option('custom_youtube') ?: '';
   $instagram = get_option('custom_instagram') ?: '';
 
   $graph = [
@@ -60,7 +60,7 @@ add_action('wp_head', function () {
         'areaServed' => 'NL',
         'availableLanguage' => ['nl', 'en'],
       ]],
-      'sameAs' => array_values(array_filter([$linkedin, $instagram])),
+      'sameAs' => array_values(array_filter([$youtube, $instagram])),
       'identifier' => [
         '@type' => 'PropertyValue',
         'propertyID' => 'KvK',

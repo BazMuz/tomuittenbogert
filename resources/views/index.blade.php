@@ -3,27 +3,25 @@
 @section('content')
     @include('partials.hero-section')
 
-    @php
-        $page_id = get_option('page_for_posts');
-        $subtitle = get_post_meta($page_id, '_subtitle', true);
-    @endphp
-    <section class="bg-white text-black py-12 md:py-32 px-6">
-        <div class="container mx-auto max-w-6xl">
-            <div class="c-article mt-8 grid  {{ have_posts() ? 'sm:grid-cols-2' : '' }} gap-6">
-                @if (!have_posts())
-                    {{-- <x-alert type="warning">
-                        {!! __('Sorry, geen resultaten zijn gevonden.', 'sage') !!}
-                    </x-alert> --}}
-                    <p class="text-center">Geen resultaten zijn gevonden.</p>
-                @endif
+    <section class="bg-white px-6 py-12 text-black md:py-32">
+        <div class="container mx-auto max-w-7xl">
+            @if (have_posts())
+                <div class="grid gap-6 md:grid-cols-3">
+                    @while (have_posts())
+                        @php(the_post())
 
-                @while (have_posts())
-                    @php(the_post())
-                    @includeFirst(['partials.content-' . get_post_type(), 'partials.content'])
-                @endwhile
+                        @include('partials.card', [
+                            'postId' => get_the_ID(),
+                        ])
+                    @endwhile
+                </div>
 
-                {!! get_the_posts_navigation() !!}
-            </div>
+                <div class="mt-10">
+                    {!! get_the_posts_navigation() !!}
+                </div>
+            @else
+                <p class="text-center">Geen resultaten zijn gevonden.</p>
+            @endif
         </div>
     </section>
 @endsection

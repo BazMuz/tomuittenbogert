@@ -1,4 +1,4 @@
-<div class="c-teams flex w-full bg-white p-6 md:p-12 gap-6 md:gap-12 flex-row items-center">
+{{-- <div class="c-teams flex w-full bg-white p-6 md:p-12 gap-6 md:gap-12 flex-row items-center">
 
     @if ($teamlid)
         @include('partials.picture', [
@@ -33,4 +33,4 @@
             </p>
         @endif
     </div>
-</div>
+</div> --}}

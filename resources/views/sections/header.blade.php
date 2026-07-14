@@ -41,7 +41,7 @@
                             'echo' => false,
                             'walker' => new \App\WpBootstrapNavwalker(),
                         ]) !!}
-                        @include('components.socials')
+                        {{-- @include('components.socials') --}}
                     </nav>
                     <!-- Hamburger Menu -->
                     <button class="c-hamburgermenu flex items-center" id="menuOpen" type="button"

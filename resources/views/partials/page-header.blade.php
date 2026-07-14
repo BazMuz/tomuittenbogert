@@ -1,1 +1,1 @@
-{!! $title !!}
+{!! preg_replace('/^[^:]+:\s*/', '', $title) !!}

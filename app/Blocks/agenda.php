@@ -34,6 +34,12 @@ add_action('acf/include_fields', function () {
                 'name' => 'price',
                 'type' => 'text',
             ],
+                        [
+                'key' => 'field_agenda_extra',
+                'label' => 'Extra',
+                'name' => 'extra',
+                'type' => 'text',
+            ],
             [
                 'key' => 'field_agenda_instructors',
                 'label' => 'Instructeur(s)',

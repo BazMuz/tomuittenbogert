@@ -23,6 +23,7 @@ function register_agenda_cpt() {
             'slug' => 'agenda',
         ],
         'supports'     => ['title', 'editor', 'thumbnail'],
+          'taxonomies'   => ['category'],
         'show_in_rest' => true,
     ]);
 }

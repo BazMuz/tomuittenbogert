@@ -6,7 +6,7 @@
 
 
 @if ($subtitle)
-    <h2 class="text-7xl tracking-tighter uppercase mb-6 font-extralight">
+    <h2 class="text-4xl md:text-7xl tracking-tighter uppercase mb-6 font-extralight">
         {{ $subtitle }}
     </h2>
 @endif
@@ -27,7 +27,7 @@
     @endphp
 
     @if ($btn)
-        <div class="mt-0 md:mb-0 md:mt-10">
+        <div class="mt-6 mb-6 md:mb-0 md:mt-10">
             {!! $btn !!}
         </div>
     @endif
