@@ -63,8 +63,6 @@
                             ])
                         @endif
 
-
-
                         <div class="c-content">
                             {!! apply_filters('the_content', get_the_content()) !!}
                         </div>
@@ -73,8 +71,8 @@
             </div>
         </section>
         <section class="c-form bg-gray-100 py-12 md:py-32">
-            <div class="container mx-auto px-6 max-w-5xl text-center">
-                <h2 class="mb-6">Aanmelden</h2>
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="font-thin mb-6">Wil je meedoen?</h2>
                 {!! do_shortcode('[contact-form-7 id="a5da237" title="Aanmeldformulier"]') !!}
             </div>
         </section>

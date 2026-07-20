@@ -54,6 +54,9 @@ html {
   &.menu-open {
     @apply overflow-hidden;
     .home {
+      .c-header {
+        @apply bg-brand-primary;
+      }
       .c-brand_logo {
         svg {
           @apply flex  h-[50px];
@@ -137,7 +140,7 @@ h3 {
 }
 
 :focus-visible {
-  @apply outline outline-2 outline-yellow-400 outline-offset-2 shadow-focusblue transition-shadow;
+  @apply outline outline-2 outline-brand-primary outline-offset-2 shadow-focusblue transition-shadow;
 }
 
 .c-main {
@@ -146,68 +149,49 @@ h3 {
   overflow: hidden;
   position: relative;
 }
+%button {
+  @apply rounded-lg justify-center relative font-medium text-lg inline-flex px-8 py-4 no-underline;
+  transition: all $default-transition-function $default-transition-time;
+  z-index: 1;
+}
 
-.c-form {
-  br {
-    @apply hidden;
-  }
-  &_contact {
-    @apply rounded-lg bg-white text-black bg-opacity-30 p-6 -mx-5 md:mx-0 lg:p-16 md:-mb-[150px];
-    backdrop-filter: blur(7px);
-    label {
-      @apply text-white text-base font-medium;
-    }
-    input,
-    textarea {
-      @apply w-full my-3 py-3 px-4 rounded-lg;
-    }
-    textarea {
-      @apply h-[110px];
-    }
-    .f-name {
-      @apply md:mr-3;
-    }
-    .f-email {
-      @apply md:ml-3;
-    }
-    input[type='file'] {
-      @apply w-full px-4 py-3 bg-white text-sm text-black cursor-pointer;
-      transition: all $default-transition-function $default-transition-time;
+%button-primary {
+  @extend %button;
+  @apply bg-brand-primary text-white hover:bg-brand-secondary;
+}
 
-      &:hover {
-        @apply bg-gray-50;
-      }
+.c-button {
+  @extend %button;
 
-      &::file-selector-button {
-        @apply border-0 font-semibold px-4 py-2 bg-black text-white cursor-pointer;
-        transition: all $default-transition-function $default-transition-time;
-
-        &:hover {
-          @apply bg-black;
-        }
-      }
-    }
-
-    input[type='submit'] {
-      @apply rounded-full mt-0 relative font-bold text-[18px] uppercase inline-flex w-auto bg-white px-8 py-3 no-underline focus:bg-black hover:bg-black focus:text-white hover:text-white;
-      transition: all $default-transition-function $default-transition-time;
-    }
-  }
-  &_custom {
-    p {
-      @apply md:flex;
-      .wpcf7-form-control-wrap {
-        @apply md:flex;
-      }
-    }
+  &.primary {
+    @apply bg-brand-primary text-white hover:bg-brand-secondary;
   }
 
-  &_search {
-    button {
-      transition: all $default-transition-function $default-transition-time;
-    }
+  &.secondary {
+    @apply bg-white text-brand-secondary hover:bg-gray-100;
   }
 }
+
+.c-form {
+  label {
+    @apply font-normal;
+  }
+
+  input,
+  textarea {
+    @apply w-full my-3 py-3 px-4 rounded-lg mb-4;
+  }
+
+  textarea {
+    @apply h-[110px];
+  }
+
+  input[type='submit'] {
+    @extend %button-primary;
+    @apply w-auto;
+  }
+}
+
 /* CF 7 */
 .wpcf7 {
   form {
@@ -225,18 +209,6 @@ h3 {
         @apply absolute bg-white m-0 top-1/2 -translate-y-1/2 w-full p-4 text-center font-medium border-yellow-400;
       }
     }
-  }
-}
-
-.c-button {
-  @apply rounded-lg justify-center relative font-medium text-lg inline-flex px-8 py-4 no-underline;
-  transition: all $default-transition-function $default-transition-time;
-  z-index: 1;
-  &.primary {
-    @apply bg-brand-primary text-white hover:bg-brand-secondary;
-  }
-  &.secondary {
-    @apply bg-white text-brand-secondary hover:bg-gray-100;
   }
 }
 

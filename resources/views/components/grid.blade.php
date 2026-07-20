@@ -53,29 +53,11 @@
                                     @include('partials.grid-content')
                                 @endif
 
-                                {{-- clients Layout --}}
-                                @if (get_row_layout() === 'clients')
-                                    @include('partials.grid-clients')
-                                @endif
+
 
                                 {{-- cards Layout --}}
                                 @if (get_row_layout() === 'card')
                                     @include('partials.grid-cards')
-                                @endif
-
-                                {{-- TEAM Layout --}}
-                                @if (get_row_layout() === 'team')
-                                    @php
-                                        $teamlid = get_sub_field('teamlid');
-                                    @endphp
-                                    @if ($teamlid)
-                                        @include('partials.team-section', ['teamlid' => $teamlid])
-                                    @endif
-                                @endif
-
-                                {{-- FAQ Layout --}}
-                                @if (get_row_layout() === 'faq')
-                                    @include('partials.grid-faq')
                                 @endif
                             @endwhile
 
