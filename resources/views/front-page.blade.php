@@ -177,7 +177,12 @@
                         </article>
                     @endforeach
                 </div>
-
+                <div class="mt-6 mb-6 md:mb-0 md:mt-10">
+                    <a href="https://tomuittenbogert.nl/contact/" target="" rel="" title="Scrijf review"
+                        class="c-button primary">
+                        Schrijf een review
+                    </a>
+                </div>
             </div>
         </section>
     @endif

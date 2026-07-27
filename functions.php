@@ -38,6 +38,16 @@ add_action('after_setup_theme', function () {
 
 /*
 |--------------------------------------------------------------------------
+| Afzender ipv Wordpress
+|--------------------------------------------------------------------------
+*/
+
+add_filter('wp_mail_from_name', function () {
+    return get_bloginfo('name');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Load ACF JSON files from theme
 |--------------------------------------------------------------------------
 */
@@ -46,7 +56,6 @@ add_filter('acf/settings/load_json', function ($paths) {
     $paths[] = get_stylesheet_directory() . '/app/ACF';
     return $paths;
 });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -86,7 +95,7 @@ collect([
     'app/Schema/faq',
     // 'app/Schema/newsarticle',
     'app/Schema/organizationplace',
-    'app/Schema/service',
+    // 'app/Schema/service',
 
     // Media
     'app/Media/images',
@@ -95,7 +104,7 @@ collect([
     'app/Media/webp-srcset',
 
     // Performance
-    'app/Performance/varnish',
+    // 'app/Performance/varnish',
     'app/Performance/cleanup',
 ])->each(function ($file) {
     if (! locate_template($file . '.php', true, true)) {

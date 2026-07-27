@@ -178,8 +178,10 @@ h3 {
   }
 
   input,
+  select,
   textarea {
     @apply w-full my-3 py-3 px-4 rounded-lg mb-4;
+    border: 1px solid #ececec;
   }
 
   textarea {
@@ -189,6 +191,16 @@ h3 {
   input[type='submit'] {
     @extend %button-primary;
     @apply w-auto;
+  }
+}
+
+.wpcf7-list-item {
+  margin: 0;
+}
+
+.wpcf7-form-control-wrap {
+  input[type='checkbox'] {
+    @apply inline-flex w-[40px];
   }
 }
 
@@ -697,4 +709,8 @@ a.page-numbers {
   &-loaded {
     filter: blur(0);
   }
+}
+
+#cookie-banner {
+  @apply hidden;
 }

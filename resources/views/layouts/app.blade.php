@@ -27,8 +27,8 @@
 
      @vite(['resources/scripts/app.js'])
 
-     <!-- Google tag (gtag.js)
-     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BHBSB0GSS8"></script>
+     <!-- Google tag (gtag.js) -->
+     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CWR3H5WNJG"></script>
      <script>
          window.dataLayer = window.dataLayer || [];
 
@@ -44,10 +44,10 @@
 
          gtag('js', new Date());
 
-         gtag('config', 'G-BHBSB0GSS8', {
+         gtag('config', 'G-CWR3H5WNJG', {
              anonymize_ip: true
          });
-     </script>-->
+     </script>
 
  </head>
 

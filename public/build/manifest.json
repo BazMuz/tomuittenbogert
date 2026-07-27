@@ -8,19 +8,19 @@
     "src": "resources/images/marker.svg"
   },
   "resources/scripts/app.js": {
-    "file": "assets/app-D9_dmoR3.js",
+    "file": "assets/app-CzO052xr.js",
     "name": "app",
     "src": "resources/scripts/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-BVS8AG3n.css"
+      "assets/app-BXenYIBV.css"
     ],
     "assets": [
       "assets/marker-BfXl5dRh.svg"
     ]
   },
   "resources/scripts/editor.js": {
-    "file": "assets/editor-DSOKQwRj.js",
+    "file": "assets/editor-DZkieeYw.js",
     "name": "editor",
     "src": "resources/scripts/editor.js",
     "isEntry": true,
@@ -29,7 +29,7 @@
     ]
   },
   "resources/styles/app.scss": {
-    "file": "assets/app-BVS8AG3n.css",
+    "file": "assets/app-BXenYIBV.css",
     "src": "resources/styles/app.scss",
     "isEntry": true
   },
