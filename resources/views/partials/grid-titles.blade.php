@@ -13,9 +13,8 @@
             </h2>
         @endif
         @if ($subtitle)
-            <h3 data-animate="marks"
-                class="text-2xl mb-2 uppercase text-brand-primary font-light order-first {{ $sr_only }}">
-                {!! collect(preg_split('/\s+/', $subtitle))->map(fn($w, $i) => '<mark data-order="' . $i . '">' . e($w) . '</mark>')->implode(' ') !!}
+            <h3 class="text-2xl mb-2 uppercase text-brand-primary font-light order-first {{ $sr_only }}">
+                {{ $subtitle }}
             </h3>
         @endif
     </div>

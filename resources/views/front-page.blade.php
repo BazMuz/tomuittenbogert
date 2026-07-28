@@ -32,7 +32,7 @@
 
             $agendaItems = get_posts([
                 'post_type' => 'agenda',
-                'posts_per_page' => 2,
+                'posts_per_page' => 3,
                 'post_status' => 'publish',
             ]);
 
@@ -178,7 +178,7 @@
                     @endforeach
                 </div>
                 <div class="mt-6 mb-6 md:mb-0 md:mt-10">
-                    <a href="https://tomuittenbogert.nl/contact/" target="" rel="" title="Scrijf review"
+                    <a href="https://tomuittenbogert.nl/review/" target="" rel="" title="Scrijf review"
                         class="c-button primary">
                         Schrijf een review
                     </a>

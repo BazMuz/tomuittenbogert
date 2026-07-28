@@ -10,33 +10,6 @@
 $default-transition-time: 0.32s;
 $default-transition-function: cubic-bezier(0.4, 0, 0.2, 1);
 
-%marker {
-  mark {
-    @apply relative inline-flex;
-    background: none;
-    color: inherit;
-    z-index: 1;
-    &::before {
-      content: '';
-      @apply absolute block left-0 top-0 w-full h-full;
-      background-image: url('@images/marker.svg');
-      background-position: 50%;
-      background-repeat: no-repeat;
-      background-size: 100% auto;
-      clip-path: inset(0 100% 0 0);
-      transform: scaleX(1.03) scaleY(0.9);
-      z-index: -1;
-      transition: clip-path 0.8s ease-in-out;
-    }
-    &.active {
-      &::before {
-        clip-path: inset(0 0 0 0);
-        transition: clip-path 0.8s ease-in-out;
-      }
-    }
-  }
-}
-
 // fonts
 
 .primary-font {
@@ -127,7 +100,6 @@ h5,
 h6 {
   @apply leading-relaxed tracking-tighter;
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 h1 {
   @apply text-5xl lg:text-[46px] lg:leading-none mb-6;
@@ -357,9 +329,6 @@ $h-size-header: 100px;
       @apply relative;
     }
     &_titles {
-      h3 {
-        @extend %marker;
-      }
     }
     .layout-full {
       @apply w-full;
@@ -709,8 +678,4 @@ a.page-numbers {
   &-loaded {
     filter: blur(0);
   }
-}
-
-#cookie-banner {
-  @apply hidden;
 }

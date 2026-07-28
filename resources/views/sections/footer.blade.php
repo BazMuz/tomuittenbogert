@@ -47,6 +47,6 @@
 
     <div class="flex justify-start">
         <button id="cookie-accept"
-            class="bg-blue-800 text-white text-sm px-4 py-2 rounded hover:bg-blue-700">{{ esc_html($cookie_cta) }}</button>
+            class="bg-brand-primary text-white text-sm px-4 py-2 rounded">{{ esc_html($cookie_cta) }}</button>
     </div>
 </div>
