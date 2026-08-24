@@ -59,7 +59,7 @@
                     @include('components.logo')
                     @if ($title)
                         <h1 class="text-5xl md:text-6xl tracking-tighter uppercase mb-6 font-extralight">
-                            {{ $title }}
+                            {{ html_entity_decode($title) }}
                         </h1>
                     @endif
                     @if ($heroBlock)
@@ -178,7 +178,7 @@
                     @endforeach
                 </div>
                 <div class="mt-6 mb-6 md:mb-0 md:mt-10">
-                    <a href="https://tomuittenbogert.nl/review/" target="" rel="" title="Scrijf review"
+                    <a href="https://tomuittenbogert.nl/review/" target="" rel="" title="Schrijf een review"
                         class="c-button primary">
                         Schrijf een review
                     </a>

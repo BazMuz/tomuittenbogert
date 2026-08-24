@@ -4,7 +4,7 @@
     "src": "editor.deps.json"
   },
   "resources/scripts/app.js": {
-    "file": "assets/app-BQ7O1yiH.js",
+    "file": "assets/app-DvwpHYGJ.js",
     "name": "app",
     "src": "resources/scripts/app.js",
     "isEntry": true,
@@ -13,7 +13,7 @@
     ]
   },
   "resources/scripts/editor.js": {
-    "file": "assets/editor-B0lHZHBV.js",
+    "file": "assets/editor-Dc9h_O6K.js",
     "name": "editor",
     "src": "resources/scripts/editor.js",
     "isEntry": true,

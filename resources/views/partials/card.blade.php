@@ -30,11 +30,11 @@
             </p>
 
             <h3 class="text-2xl font-medium text-brand-primary">
-                {{ get_the_title($postId) }}
+                {!! get_the_title($postId) !!}
             </h3>
 
             <p class="mt-2 text-gray-600">
-                {{ wp_html_excerpt(wp_strip_all_tags(get_post_field('post_content', $postId)), 160, '...') }}
+                {{ wp_html_excerpt(html_entity_decode(wp_strip_all_tags(get_post_field('post_content', $postId))), 160, '...') }}
             </p>
         </div>
     </a>

@@ -18,12 +18,12 @@
 
          <dd class="c-card_content">
              @if ($title)
-                 <p class="font-bold">{{ $title }}</p>
+                 <p class="font-bold">{{ html_entity_decode($title) }}</p>
              @endif
 
              @if ($content)
                  <div class="c-content">
-                     {!! $content !!}
+                     {!! wp_kses_post($content) !!}
                  </div>
              @endif
 

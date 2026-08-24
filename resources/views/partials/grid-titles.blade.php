@@ -9,12 +9,13 @@
     <div class="c-grid_titles flex flex-col {{ $layoutType === 'layout-small' ? 'text-center' : '' }}">
         @if ($title)
             <h2 class="uppercase font-thin text-3xl lg:text-5xl sm:mb-10 {{ $sr_only }}">
-                {{ $title }}
+                {{ html_entity_decode($title) }}
             </h2>
         @endif
+
         @if ($subtitle)
             <h3 class="text-2xl mb-2 uppercase text-brand-primary font-light order-first {{ $sr_only }}">
-                {{ $subtitle }}
+                {{ html_entity_decode($subtitle) }}
             </h3>
         @endif
     </div>

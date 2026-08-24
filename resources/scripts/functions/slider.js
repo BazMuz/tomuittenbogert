@@ -10,6 +10,7 @@ export default function slider() {
       items: 1,
       slideBy: 'page',
       autoplay: true,
+      autoplayTimeout: 10000,
       controls: false,
       nav: true,
       autoplayButtonOutput: false,
