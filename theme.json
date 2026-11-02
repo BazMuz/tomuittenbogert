@@ -16,7 +16,14 @@
       "defaultDuotone": false,
       "defaultGradients": false,
       "defaultPalette": false,
-      "duotone": []
+      "duotone": [],
+      "palette": [
+        {
+          "slug": "groen",
+          "name": "Groen",
+          "color": "#708530"
+        }
+      ]
     },
     "custom": {
       "spacing": {},
