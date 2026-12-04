@@ -34,8 +34,6 @@ import slider from './functions/slider.js';
 import cookieConsent from './functions/cookieConsent';
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log(__BUILD_TIMESTAMP__);
-
   hamburgerMenu();
   headerScrollEffect();
   lazyLoadImages();

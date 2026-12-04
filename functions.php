@@ -2,33 +2,6 @@
 
 /*
 |--------------------------------------------------------------------------
-| Register The Auto Loader
-|--------------------------------------------------------------------------
-|
-| Composer provides a convenient, automatically generated class loader for
-| our theme...
-|
-*/
-
-if (! file_exists($composer = __DIR__.'/vendor/autoload.php')) {
-    wp_die('Error locating autoloader. Please run <code>composer install</code>.');
-}
-
-require $composer;
-
-/*
-|--------------------------------------------------------------------------
-| Register The Bootloader
-|--------------------------------------------------------------------------
-|
-| ...
-|
-*/
-
-\Roots\bootloader()->boot();
-
-/*
-|--------------------------------------------------------------------------
 | Load theme translations correctly
 |--------------------------------------------------------------------------
 */
@@ -66,8 +39,9 @@ add_filter('acf/settings/load_json', function ($paths) {
 |
 */
 
-collect([
+$theme_files = [
     'app/setup',
+    'app/assets',
     'app/filters',
 
     // ACF
@@ -82,6 +56,7 @@ collect([
     'app/Admin/contact-settings',
     'app/Admin/menus',
     'app/Admin/editor',
+    'app/Admin/login',
     'app/Admin/basic-auth',
 
     // Post Types
@@ -106,8 +81,16 @@ collect([
     // Performance
     // 'app/Performance/varnish',
     'app/Performance/cleanup',
-])->each(function ($file) {
-    if (! locate_template($file . '.php', true, true)) {
-        wp_die(sprintf('Error locating <code>%s</code> for inclusion.', $file));
-    }
-});
+];
+
+require_once __DIR__ . '/app/WpBootstrapNavwalker.php';
+foreach ($theme_files as $file) {
+    require_once __DIR__ . '/' . $file . '.php';
+}
+
+function tomuittenbogert_buttons(): array
+{
+    $buttons = get_row_layout() ? get_sub_field('button') : get_field('button');
+
+    return array_filter(is_array($buttons) ? $buttons : [], static fn ($button) => !empty($button['button_link']));
+}

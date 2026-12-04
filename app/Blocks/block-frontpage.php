@@ -19,11 +19,9 @@ add_action('acf/init', function () {
             'jsx'    => true,
         ],
         'render_callback' => function ($block, $content = '', $is_preview = false, $post_id = 0) {
-            echo \Roots\view('partials.masthead', [
+            get_template_part('template-parts/partials/masthead', null, [
                 'fields' => get_fields() ?: [],
-                'post_id' => $post_id,
-                'is_block' => true,
-            ])->render();
+            ]);
         },
     ]);
 });

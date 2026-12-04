@@ -1,30 +1,12 @@
 {
-  "editor.deps.json": {
-    "file": "assets/editor.deps-DxpY22xl.json",
-    "src": "editor.deps.json"
-  },
   "resources/scripts/app.js": {
-    "file": "assets/app-DgNgniat.js",
+    "file": "assets/app-DmW2ktWt.js",
     "name": "app",
     "src": "resources/scripts/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-BZM-QWcI.css"
+      "assets/app-BlSx1IV-.css"
     ]
-  },
-  "resources/scripts/editor.js": {
-    "file": "assets/editor-BajnDjE8.js",
-    "name": "editor",
-    "src": "resources/scripts/editor.js",
-    "isEntry": true,
-    "css": [
-      "assets/editor-ClDeRUBf.css"
-    ]
-  },
-  "resources/styles/app.scss": {
-    "file": "assets/app-BZM-QWcI.css",
-    "src": "resources/styles/app.scss",
-    "isEntry": true
   },
   "resources/styles/editor.css": {
     "file": "assets/editor-ClDeRUBf.css",

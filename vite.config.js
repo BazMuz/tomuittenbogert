@@ -1,65 +1,58 @@
 import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
-import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
-import path from 'path';
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-// Vite hack, make always new hash after build
-const injectCssBuildId = () => {
-  return {
-    name: 'inject-css-build-id',
-    generateBundle(_, bundle) {
-      const timestamp = Date.now();
-      for (const file of Object.values(bundle)) {
-        if (file.type === 'asset' && file.fileName.endsWith('.css')) {
-          file.source += `\n/* build-id: ${timestamp} */`;
-        }
-      }
-    },
-  };
-};
+const fromTheme = (file) => fileURLToPath(new URL(file, import.meta.url));
+const host = 'tomuittenbogert.ddev.site';
+const devOrigin = `http://${host}:5181`;
 
 export default defineConfig(({ command }) => ({
-  base: command === 'serve' ? '' : '/wp-content/themes/smi/public/build/',
+  base: command === 'serve' ? '/' : './',
+  publicDir: false,
+  server: {
+    host,
+    port: 5181,
+    strictPort: true,
+    origin: devOrigin,
+    cors: { origin: `http://${host}` },
+  },
   build: {
     target: 'es2019',
-  },
-  server: {
-    host: 'tomuittenbogert.ddev.site',
-    port: 5181,
-    hmr: {
-      host: 'tomuittenbogert.ddev.site',
+    outDir: 'public/build',
+    manifest: 'manifest.json',
+    rollupOptions: {
+      input: [
+        fromTheme('resources/scripts/app.js'),
+        fromTheme('resources/styles/editor.css'),
+      ],
     },
   },
-  publicDir: false,
-  define: {
-    __BUILD_TIMESTAMP__: JSON.stringify(Date.now()),
-  },
-  plugins: [
-    injectCssBuildId(),
-    laravel({
-      input: [
-        'resources/styles/app.scss',
-        'resources/scripts/app.js',
-        'resources/styles/editor.css',
-        'resources/scripts/editor.js',
-      ],
-      refresh: true,
-    }),
-    wordpressPlugin(),
-    wordpressThemeJson({
-      config: './tailwind.config.js',
-      disableTailwindColors: false,
-      disableTailwindFonts: false,
-      disableTailwindFontSizes: false,
-    }),
-  ],
+  plugins: [{
+    name: 'wordpress-development-server',
+    configureServer(server) {
+      const hotFile = fromTheme('public/hot');
+      const marker = `${devOrigin}\n`;
+      server.httpServer.once('listening', () => writeFileSync(hotFile, marker));
+      const cleanup = () => {
+        if (existsSync(hotFile) && readFileSync(hotFile, 'utf8') === marker) {
+          unlinkSync(hotFile);
+        }
+      };
+      server.httpServer.once('close', cleanup);
+      process.once('exit', cleanup);
+    },
+    handleHotUpdate({ file, server }) {
+      if (file.endsWith('.php')) {
+        server.ws.send({ type: 'full-reload' });
+      }
+    },
+  }],
   resolve: {
     alias: {
-      '@scripts': path.resolve(__dirname, 'resources/scripts'),
-      '@styles': path.resolve(__dirname, 'resources/styles'),
-      '@fonts': path.resolve(__dirname, 'resources/fonts'),
-      '@images': path.resolve(__dirname, 'resources/images'),
+      '@scripts': fromTheme('resources/scripts'),
+      '@styles': fromTheme('resources/styles'),
+      '@fonts': fromTheme('resources/fonts'),
+      '@images': fromTheme('resources/images'),
     },
   },
-  root: '',
 }));

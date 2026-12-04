@@ -1,7 +1,8 @@
 export default {
   content: [
     './app/**/*.php',
-    './resources/views/**/*.blade.php',
+    './*.php',
+    './template-parts/**/*.php',
     './resources/**/*.{php,vue,js,scss}',
   ],
 

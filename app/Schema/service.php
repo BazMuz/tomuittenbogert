@@ -2,7 +2,7 @@
 /*
 |--------------------------------------------------------------------------
 | Dynamic Service Schema (LD+JSON)
-| - Alleen actief bij template: services.blade.php
+| - Alleen actief bij template: services.php
 | - Met metabox “Service Meta” in rechterzijbalk
 | - Zonder ACF of extra plugins
 |--------------------------------------------------------------------------
@@ -34,7 +34,7 @@ add_action('add_meta_boxes', function () {
     // Controleer eerst of er een post bestaat en of het template klopt
     if (!$post) return;
     $template = basename(get_page_template($post->ID));
-    if ($template !== 'services.blade.php') {
+    if ($template !== 'services.php') {
         return;
     }
 
@@ -88,7 +88,7 @@ add_action('wp_head', function () {
     if (is_admin() || !is_singular('page')) return;
 
     $template = basename(get_page_template());
-    if ($template !== 'services.blade.php') return;
+    if ($template !== 'services.php') return;
 
     $id    = get_the_ID();
     $title = get_the_title($id);
