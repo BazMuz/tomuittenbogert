@@ -17,8 +17,9 @@ function custom_contact_settings_init() {
         'custom_phone'       => 'Telefoonnummer',
         'custom_whatsapp'    => 'WhatsApp-nummer',
         'custom_email'       => 'E-mailadres',
-        'custom_youtube'    => 'YouTube',
-        'custom_instagram'   => 'Facebook',
+        'custom_youtube'     => 'YouTube',
+        'custom_instagram'   => 'Instagram',
+        'custom_facebook'    => 'Facebook',
         'custom_kvk'         => 'KVK-nummer',
         'custom_address'     => 'Adres & huisnummer',
         'custom_post'        => 'Postcode',
@@ -80,13 +81,16 @@ function custom_contact_save() {
     if (!current_user_can('edit_pages')) {
         wp_die(__('Geen rechten.'));
     }
+
     check_admin_referer('custom_contact_save');
 
     $fields = [
+        'custom_phone',
         'custom_whatsapp',
         'custom_email',
         'custom_youtube',
         'custom_instagram',
+        'custom_facebook',
         'custom_kvk',
         'custom_address',
         'custom_post',
@@ -98,11 +102,11 @@ function custom_contact_save() {
 
     foreach ($fields as $field) {
         if (isset($_POST[$field])) {
-            update_option($field, sanitize_text_field($_POST[$field]));
+            update_option($field, sanitize_text_field(wp_unslash($_POST[$field])));
         }
     }
 
-    wp_redirect(add_query_arg('updated', 'true', wp_get_referer()));
+    wp_safe_redirect(add_query_arg('updated', 'true', wp_get_referer()));
     exit;
 }
 add_action('admin_post_custom_contact_save', 'custom_contact_save');

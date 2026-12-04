@@ -4,16 +4,16 @@
     "src": "editor.deps.json"
   },
   "resources/scripts/app.js": {
-    "file": "assets/app-DvwpHYGJ.js",
+    "file": "assets/app-DgNgniat.js",
     "name": "app",
     "src": "resources/scripts/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-CpIYH724.css"
+      "assets/app-BZM-QWcI.css"
     ]
   },
   "resources/scripts/editor.js": {
-    "file": "assets/editor-Dc9h_O6K.js",
+    "file": "assets/editor-BajnDjE8.js",
     "name": "editor",
     "src": "resources/scripts/editor.js",
     "isEntry": true,
@@ -22,7 +22,7 @@
     ]
   },
   "resources/styles/app.scss": {
-    "file": "assets/app-CpIYH724.css",
+    "file": "assets/app-BZM-QWcI.css",
     "src": "resources/styles/app.scss",
     "isEntry": true
   },

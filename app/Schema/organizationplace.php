@@ -24,6 +24,7 @@ add_action('wp_head', function () {
   $country = 'NL';
   $youtube  = get_option('custom_youtube') ?: '';
   $instagram = get_option('custom_instagram') ?: '';
+$facebook = get_option('custom_facebook') ?: '';
 
   $graph = [
     [
@@ -60,7 +61,7 @@ add_action('wp_head', function () {
         'areaServed' => 'NL',
         'availableLanguage' => ['nl', 'en'],
       ]],
-      'sameAs' => array_values(array_filter([$youtube, $instagram])),
+      'sameAs' => array_values(array_filter([$youtube, $instagram, $facebook])),
       'identifier' => [
         '@type' => 'PropertyValue',
         'propertyID' => 'KvK',

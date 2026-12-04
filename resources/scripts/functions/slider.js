@@ -11,7 +11,11 @@ export default function slider() {
       slideBy: 'page',
       autoplay: true,
       autoplayTimeout: 10000,
-      controls: false,
+      controls: true,
+      controlsText: [
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>',
+      ],
       nav: true,
       autoplayButtonOutput: false,
       touch: true,
